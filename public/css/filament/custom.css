@@ -1,0 +1,80 @@
+/* Penyesuaian Layout 1 (v2) - Fix Navigasi & Glassmorphism */
+
+/* Navbar Style */
+.fi-topbar {
+    background-color: #477a8c !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Memastikan teks, icon, dan tombol (Mode, Logout, dll) di Navbar berwarna putih agar TERLIHAT JELAS */
+/* Dibatasi hanya untuk elemen topbar saja, tidak termasuk isi dropdown menu */
+.fi-topbar :not(.fi-dropdown *) > svg,
+.fi-topbar :not(.fi-dropdown *) > .fi-topbar-item-label,
+.fi-topbar :not(.fi-dropdown *) > button:not(.fi-dropdown-list-item),
+.fi-topbar .fi-topbar-item-label,
+.fi-topbar .fi-header-heading,
+.fi-topbar [role="banner"] a,
+.fi-topbar .fi-logo {
+    color: white !important;
+}
+
+/* Pastikan dropdown tetap memiliki warna teks default agar terbaca di background putih */
+.fi-dropdown-list-item-label, 
+.fi-dropdown-list-item-icon {
+    color: var(--gray-700) !important;
+}
+
+.dark .fi-dropdown-list-item-label,
+.dark .fi-dropdown-list-item-icon {
+    color: var(--gray-200) !important;
+}
+
+/* Memperbaiki tombol mode dark/light dan logout yang hilang */
+.fi-topbar button:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Sidebar Style */
+.fi-sidebar {
+    background-color: #e4f8ff !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-right: 1px solid rgba(71, 122, 140, 0.1);
+}
+
+.fi-sidebar-nav-label, 
+.fi-sidebar-group-label,
+.fi-sidebar-item-label {
+    color: #2c525d !important;
+    font-weight: 700 !important;
+}
+
+.fi-sidebar-item-button.fi-active {
+    background-color: rgba(71, 122, 140, 0.2) !important;
+    border-radius: 12px;
+}
+
+.fi-sidebar-item-icon {
+    color: #477a8c !important;
+}
+
+/* Glassmorphism Cards */
+/* CATATAN: backdrop-filter sengaja dihapus dari .fi-section karena di Chrome,
+   kombinasi backdrop-filter + border-radius secara implisit memaksa overflow:hidden
+   yang menyebabkan dropdown Select (Tom Select) terpotong. */
+.fi-section, .fi-ta-ctn {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.09) !important;
+}
+
+/* Dark mode safety */
+.dark .fi-sidebar {
+    background-color: rgba(15, 23, 42, 0.9) !important;
+}
+.dark .fi-topbar {
+    background-color: rgba(30, 41, 59, 0.9) !important;
+}

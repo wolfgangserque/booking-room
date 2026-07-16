@@ -1,0 +1,8 @@
+.fi-sidebar {
+    background-color: #2d3748 !important; /* Your custom color */
+}
+
+/* Optional: change the border color too */
+.fi-topbar {
+    border-bottom: 1px solid #4a5568;
+}
